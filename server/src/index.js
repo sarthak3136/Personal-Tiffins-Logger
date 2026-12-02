@@ -51,7 +51,8 @@ app.use((error, req, res, next) => {
 });
 
 const port = Number(process.env.PORT || 4000);
-const host = process.env.HOST || '127.0.0.1';
+/*const host = process.env.HOST || '127.0.0.1';*/
+const host = '0.0.0.0';
 
 try {
   await mongoose.connect(process.env.MONGODB_URI);
