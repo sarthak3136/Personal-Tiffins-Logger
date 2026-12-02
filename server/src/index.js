@@ -30,13 +30,13 @@ app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Not found.' });
 });
 
-if (process.env.NODE_ENV === 'production') {
-  const dist = path.resolve(__dirname, '../../client/dist');
-  app.use(express.static(dist));
-  app.get(/^(?!\/api).*/, (req, res) => {
-    res.sendFile(path.join(dist, 'index.html'));
-  });
-}
+// if (process.env.NODE_ENV === 'production') {
+//   const dist = path.resolve(__dirname, '../../client/dist');
+//   app.use(express.static(dist));
+//   app.get(/^(?!\/api).*/, (req, res) => {
+//     res.sendFile(path.join(dist, 'index.html'));
+//   });
+// }
 
 app.use((error, req, res, next) => {
   const status = error.status || 500;
